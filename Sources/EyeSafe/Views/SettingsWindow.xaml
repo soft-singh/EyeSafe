@@ -1,0 +1,202 @@
+<Window x:Class="EyeSafe.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:EyeSafe.Views"
+        Title="EyeSafe settings" Icon="/Assets/EyeSafe.ico"
+        Width="600" Height="780" MinWidth="520" MinHeight="420"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="16,10" />
+            <Setter Property="Margin" Value="0,0,0,4" />
+        </Style>
+        <Style x:Key="Section" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="2,16,0,8" />
+        </Style>
+        <Style x:Key="RowIcon" TargetType="TextBlock" BasedOn="{StaticResource Icon}">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="Margin" Value="0,0,14,0" />
+        </Style>
+        <Style x:Key="RowTitle" TargetType="TextBlock">
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style x:Key="RowNote" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+        </Style>
+        <Style x:Key="RowText" TargetType="StackPanel">
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,0,12,0" />
+        </Style>
+        <Style x:Key="RowCheck" TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+            <Setter Property="DockPanel.Dock" Value="Right" />
+            <Setter Property="MinWidth" Value="0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </Window.Resources>
+
+    <DockPanel>
+        <DockPanel DockPanel.Dock="Bottom" Margin="24,12,24,16">
+            <Button DockPanel.Dock="Right" Content="Close" MinWidth="96" IsCancel="True" Click="OnClose" />
+            <Button HorizontalAlignment="Left" Click="OnAbout">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Icon}" FontSize="14" Text="&#xE946;" Margin="0,0,8,0" />
+                    <TextBlock Text="About" />
+                </StackPanel>
+            </Button>
+        </DockPanel>
+
+        <DockPanel DockPanel.Dock="Top" Margin="24,20,24,8">
+            <Image Source="/Assets/EyeSafe.png" RenderOptions.BitmapScalingMode="HighQuality" Width="48" Height="48" Margin="0,0,16,0" />
+            <Button DockPanel.Dock="Right" VerticalAlignment="Center" Click="OnTakeBreak"
+                    Style="{DynamicResource AccentButtonStyle}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Icon}" FontSize="14" Text="&#xE768;" Margin="0,0,8,0" />
+                    <TextBlock Text="Take a break now" />
+                </StackPanel>
+            </Button>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="EyeSafe" FontSize="22" FontWeight="SemiBold" />
+                <TextBlock x:Name="Status" Style="{StaticResource RowNote}" FontSize="13" />
+            </StackPanel>
+        </DockPanel>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="24,0">
+            <StackPanel>
+                <TextBlock Style="{StaticResource Section}" Text="Schedule" />
+
+                <Border Style="{StaticResource Card}">
+                    <DockPanel>
+                        <TextBlock Style="{StaticResource RowIcon}" Text="&#xE7B3;" />
+                        <CheckBox Style="{StaticResource RowCheck}" IsChecked="{Binding Enabled}"
+                                  AutomationProperties.Name="Remind me to take breaks" />
+                        <StackPanel Style="{StaticResource RowText}">
+                            <TextBlock Style="{StaticResource RowTitle}" Text="Remind me to take breaks" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <DockPanel>
+                        <TextBlock Style="{StaticResource RowIcon}" Text="&#xE823;" />
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                            <views:NumberBox Value="{Binding IntervalMinutes}"
+                                             AutomationProperties.Name="Interval between breaks in minutes" />
+                            <TextBlock Text="minutes" Width="112" Margin="12,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <StackPanel Style="{StaticResource RowText}">
+                            <TextBlock Style="{StaticResource RowTitle}" Text="Interval between breaks" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <DockPanel>
+                        <TextBlock Style="{StaticResource RowIcon}" Text="&#xE916;" />
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                            <views:NumberBox Value="{Binding BreakDurationValue}"
+                                             AutomationProperties.Name="Break duration" />
+                            <ComboBox x:Name="Unit" Width="112" Margin="12,0,0,0" VerticalAlignment="Center"
+                                      SelectedItem="{Binding BreakDurationUnit}"
+                                      AutomationProperties.Name="Break duration unit" />
+                        </StackPanel>
+                        <StackPanel Style="{StaticResource RowText}">
+                            <TextBlock Style="{StaticResource RowTitle}" Text="Break duration" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <DockPanel>
+                        <TextBlock Style="{StaticResource RowIcon}" Text="&#xE708;" />
+                        <CheckBox Style="{StaticResource RowCheck}" IsChecked="{Binding AutoAway}"
+                                  AutomationProperties.Name="Restart the timer when I am away" />
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="0,0,16,0"
+                                    IsEnabled="{Binding AutoAway}">
+                            <views:NumberBox Value="{Binding AutoAwayMinutes}"
+                                             AutomationProperties.Name="Minutes without input" />
+                            <TextBlock Text="min" Margin="8,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <StackPanel Style="{StaticResource RowText}">
+                            <TextBlock Style="{StaticResource RowTitle}" Text="Restart the timer when I am away" />
+                            <TextBlock Style="{StaticResource RowNote}" Text="After this long without keyboard or mouse" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <TextBlock Style="{StaticResource Section}" Text="Behaviour" />
+
+                <Border Style="{StaticResource Card}">
+                    <DockPanel>
+                        <TextBlock Style="{StaticResource RowIcon}" Text="&#xE7E8;" />
+                        <CheckBox Style="{StaticResource RowCheck}" IsChecked="{Binding StartWithWindows}"
+                                  AutomationProperties.Name="Start with Windows" />
+                        <StackPanel Style="{StaticResource RowText}">
+                            <TextBlock Style="{StaticResource RowTitle}" Text="Start with Windows" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <DockPanel>
+                        <TextBlock Style="{StaticResource RowIcon}" Text="&#xEA8F;" />
+                        <CheckBox Style="{StaticResource RowCheck}" IsChecked="{Binding WarnBeforeBreak}"
+                                  AutomationProperties.Name="Notify me before a break" />
+                        <StackPanel Style="{StaticResource RowText}">
+                            <TextBlock Style="{StaticResource RowTitle}" Text="Notify me 10 seconds before a break" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <DockPanel>
+                        <TextBlock Style="{StaticResource RowIcon}" Text="&#xE7F4;" />
+                        <CheckBox Style="{StaticResource RowCheck}" IsChecked="{Binding DeferWhenFullScreen}"
+                                  AutomationProperties.Name="Wait for full-screen apps" />
+                        <StackPanel Style="{StaticResource RowText}">
+                            <TextBlock Style="{StaticResource RowTitle}" Text="Wait for full-screen apps" />
+                            <TextBlock Style="{StaticResource RowNote}"
+                                       Text="Hold the break until the game, video or presentation closes" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <DockPanel>
+                        <TextBlock Style="{StaticResource RowIcon}" Text="&#xE946;" />
+                        <CheckBox Style="{StaticResource RowCheck}" IsChecked="{Binding ShowExitHint}"
+                                  AutomationProperties.Name="Show shortcuts when a break starts" />
+                        <StackPanel Style="{StaticResource RowText}">
+                            <TextBlock Style="{StaticResource RowTitle}" Text="Show shortcuts when a break starts" />
+                            <TextBlock Style="{StaticResource RowNote}"
+                                       Text="A quick double-click in the centre of the screen always ends a break" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <TextBlock Style="{StaticResource Section}" Text="Exercises" />
+
+                <Border Style="{StaticResource Card}">
+                    <ItemsControl x:Name="Exercises">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="2" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox Content="{Binding Name}" IsChecked="{Binding IsOn}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

@@ -1,0 +1,4 @@
+# Files and folders that used to be part of the project, one path per line, relative to the root.
+# RemoveObsoleteFiles deletes them if they still exist. Add a line when you delete or rename a file.
+# Example:
+# Sources/EyeSafe/Core/OldName.cs
