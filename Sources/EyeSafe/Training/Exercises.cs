@@ -103,6 +103,9 @@ public sealed class JumpExercise(string id, string name, string instruction, Poi
 {
     private const double Dwell = 1.6;
 
+    // Only the corners are used, so all four can sit at the same distance from the screen edge.
+    public override bool UsesFullHeight => true;
+
     public override void Draw(DrawingContext dc, Rect area, double t)
     {
         var stop = stops[(int)(t / Dwell) % stops.Length];

@@ -13,6 +13,12 @@ public abstract class Exercise(string id, string name, string instruction)
 
     public string Instruction { get; } = instruction;
 
+    /// <summary>
+    /// True when the exercise may draw down to the bottom edge. It must then keep clear of the
+    /// progress bar and instruction, which sit in the middle of the bottom strip.
+    /// </summary>
+    public virtual bool UsesFullHeight => false;
+
     /// <param name="dc">Target.</param>
     /// <param name="area">Region the exercise may use.</param>
     /// <param name="t">Seconds since the exercise began.</param>

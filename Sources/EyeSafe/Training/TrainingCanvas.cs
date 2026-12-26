@@ -66,8 +66,9 @@ public sealed class TrainingCanvas : FrameworkElement
             var exercise = _exercises[_sequence.Exercise];
             var margin = Math.Min(ActualWidth, ActualHeight) * 0.03;
 
-            // The bottom strip is kept free for the progress bar and the instruction.
-            var area = new Rect(margin, margin, ActualWidth - 2 * margin, ActualHeight * 0.9 - margin);
+            // The bottom strip is normally kept free for the progress bar and the instruction.
+            var bottom = exercise.UsesFullHeight ? ActualHeight - margin : ActualHeight * 0.9;
+            var area = new Rect(margin, margin, ActualWidth - 2 * margin, bottom - margin);
 
             dc.PushOpacity(opacity);
             exercise.Draw(dc, area, phase);
