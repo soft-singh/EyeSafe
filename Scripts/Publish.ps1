@@ -54,8 +54,7 @@ Invoke-Main -NoPause $NoPause {
         Write-Step 'Copying to the Publish folder'
         $wasRunning = Stop-PublishedApp
         [void] (New-Item -ItemType Directory -Path $PublishDir -Force)
-        Get-ChildItem -LiteralPath $PublishDir -Force | Where-Object { $_.Name -ne '.gitkeep' } |
-            Remove-Item -Recurse -Force
+        Get-ChildItem -LiteralPath $PublishDir -Force | Remove-Item -Recurse -Force
         Copy-Item -Path (Join-Path $staging '*') -Destination $PublishDir -Recurse
     }
     catch {

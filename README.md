@@ -41,6 +41,6 @@ Run the tests with `dotnet test Sources/EyeSafe.Tests`.
 - `EyeSafe.sln`: solution
 - `Sources`: application, tests and the version number (`Directory.Build.props`)
 - `Scripts`: build scripts
-- `Publish`: build output, not committed
+- `Publish`: build output, created by the `Publish` script and not part of Git
 
 Vibe Coded by Softsingh
