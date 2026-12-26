@@ -1,7 +1,7 @@
 <Project>
   <PropertyGroup>
     <!-- Major.Minor. Bumped automatically by Scripts/Publish.ps1 on every build. -->
-    <EyeSafeVersion>1.0</EyeSafeVersion>
+    <EyeSafeVersion>1.1</EyeSafeVersion>
     <Version>$(EyeSafeVersion).0</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Company>Softsingh</Company>
