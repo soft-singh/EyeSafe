@@ -19,6 +19,7 @@
     <Compile Include="..\EyeSafe\Core\AppSettings.cs" Link="Linked\AppSettings.cs" />
     <Compile Include="..\EyeSafe\Core\SettingsStore.cs" Link="Linked\SettingsStore.cs" />
     <Compile Include="..\EyeSafe\Core\BreakScheduler.cs" Link="Linked\BreakScheduler.cs" />
+    <Compile Include="..\EyeSafe\Core\CenterDoubleClick.cs" Link="Linked\CenterDoubleClick.cs" />
     <Compile Include="..\EyeSafe\Training\ExerciseSequence.cs" Link="Linked\ExerciseSequence.cs" />
   </ItemGroup>
 

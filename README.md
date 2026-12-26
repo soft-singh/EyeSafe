@@ -9,8 +9,8 @@ Inspired by the discontinued EyeDefender; written from scratch in C#, WPF and .N
 - **Start:** run `EyeSafe.exe`. It registers itself to start with Windows (you can switch this off in Settings).
 - **Tray icon:** right-click for the menu, double-click for Settings.
 - **During a break:** the keyboard is blocked. `Space` moves to the next exercise.
-- **Leave a break early:** quickly double-click in the centre of the screen. Both clicks must land within
-  400 ms, inside a circle about a third of the screen height wide.
+- **Leave a break early:** double-click very quickly in the centre of the screen. Both clicks must land within
+  150 ms (a normal double-click is too slow), inside a circle about a third of the screen height wide.
 - `Ctrl+Alt+Del` always works: Windows does not let any program block it.
 
 Settings are stored in `%AppData%\EyeSafe\settings.json`.

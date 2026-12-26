@@ -1,5 +1,4 @@
 using System.ComponentModel;
-using System.Diagnostics;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Interop;
@@ -72,8 +71,9 @@ public sealed class BreakWindow : Window
 
     protected override void OnPreviewMouseLeftButtonDown(MouseButtonEventArgs e)
     {
-        var now = Stopwatch.GetElapsedTime(0);
-        if (_doubleClick.Click(e.GetPosition(this), new Size(ActualWidth, ActualHeight), now))
+        // e.Timestamp is when the click happened, so a slow frame cannot distort the measurement.
+        var position = e.GetPosition(this);
+        if (_doubleClick.Click(position.X, position.Y, ActualWidth, ActualHeight, e.Timestamp))
         {
             ExitRequested?.Invoke();
         }

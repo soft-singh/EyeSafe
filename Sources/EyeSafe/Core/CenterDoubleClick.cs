@@ -1,22 +1,30 @@
-using System.Windows;
-
 namespace EyeSafe.Core;
 
-/// <summary>Recognises a quick double-click where both clicks land in the centre of the screen.</summary>
+/// <summary>Recognises a very quick double-click where both clicks land in the centre of the screen.</summary>
 public sealed class CenterDoubleClick
 {
-    public static readonly TimeSpan MaxGap = TimeSpan.FromMilliseconds(400);
+    /// <summary>
+    /// Longest time between the two clicks. Deliberately much shorter than the Windows default
+    /// (500 ms), so that a double-click at normal speed does not end a break.
+    /// </summary>
+    public const int MaxGapMilliseconds = 150;
 
     /// <summary>Radius of the active circle as a fraction of the shorter screen side.</summary>
     public const double RadiusRatio = 0.15;
 
-    private TimeSpan? _firstClick;
+    private int? _firstClick;
 
-    public bool Click(Point position, Size screen, TimeSpan now)
+    /// <param name="x">Horizontal position.</param>
+    /// <param name="y">Vertical position.</param>
+    /// <param name="width">Screen width.</param>
+    /// <param name="height">Screen height.</param>
+    /// <param name="timestamp">Time of the click as reported by Windows, in milliseconds. May wrap around.</param>
+    /// <returns>True when this click completes the double-click.</returns>
+    public bool Click(double x, double y, double width, double height, int timestamp)
     {
-        var dx = position.X - screen.Width / 2;
-        var dy = position.Y - screen.Height / 2;
-        var radius = Math.Min(screen.Width, screen.Height) * RadiusRatio;
+        var dx = x - width / 2;
+        var dy = y - height / 2;
+        var radius = Math.Min(width, height) * RadiusRatio;
 
         if (dx * dx + dy * dy > radius * radius)
         {
@@ -24,13 +32,13 @@ public sealed class CenterDoubleClick
             return false;
         }
 
-        if (now - _firstClick <= MaxGap)
+        if (_firstClick is { } first && unchecked((uint)(timestamp - first)) <= MaxGapMilliseconds)
         {
             _firstClick = null;
             return true;
         }
 
-        _firstClick = now;
+        _firstClick = timestamp;
         return false;
     }
 }

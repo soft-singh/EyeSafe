@@ -175,7 +175,7 @@
                         <StackPanel Style="{StaticResource RowText}">
                             <TextBlock Style="{StaticResource RowTitle}" Text="Show shortcuts when a break starts" />
                             <TextBlock Style="{StaticResource RowNote}"
-                                       Text="A quick double-click in the centre of the screen always ends a break" />
+                                       Text="A very quick double-click in the centre of the screen ends a break" />
                         </StackPanel>
                     </DockPanel>
                 </Border>

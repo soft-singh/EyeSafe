@@ -88,7 +88,7 @@ public sealed class TrainingCanvas : FrameworkElement
 
         if (_showExitHint)
         {
-            DrawText(dc, "Space: next exercise      Quick double-click in the centre: exit",
+            DrawText(dc, "Space: next exercise      Very quick double-click in the centre: exit",
                 ActualHeight * 0.88, 0.02, Regular, MutedBrush);
         }
     }
